@@ -13,9 +13,8 @@ This is **not a fork** — it's my personal mod/tweak of the original monochrome
 - `.bashrc`, `.zshrc` — shell config
 
 ## Changes from the original
-- Rebranded bar branding from `/qrh` to an Arch logo (``) and removed the dashboard popup click action.
+- Rebranded bar branding from `/zei` to an Arch logo (``) and removed the dashboard popup click action.
 - Updated fastfetch branding (Arch logo/title, `Arch Linux (Btw)`, custom device label).
-- Shell prompt cleaned up to show Arch icon + directory (no `qrh@host` in prompt).
 - Quickshell bar tweaks:
   - WiFi icon reflects signal strength (and shows disconnected/muted state)
   - volume/battery use icons (muted/0% volume is clearly indicated)
