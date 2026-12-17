@@ -1,6 +1,6 @@
 # monochrome-quickshell-custom
 
-Personal CachyOS/Arch Hyprland dotfiles based on [`Zeibytes/monochrome-quickshell`](https://github.com/Zeibytes/monochrome-quickshell).
+Personal Arch Hyprland dotfiles based on [`Zeibytes/monochrome-quickshell`](https://github.com/Zeibytes/monochrome-quickshell).
 
 This is **not a fork** — it's a custom mod/tweak of the original setup for my laptop.
 
