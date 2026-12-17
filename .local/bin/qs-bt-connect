@@ -1,0 +1,16 @@
+#!/bin/sh
+# Output: OK | ERR:<message>
+mac="$1"
+
+paired=$(bluetoothctl info "$mac" 2>/dev/null | sed -n 's/^[[:space:]]*Paired: //p' | head -n1)
+if [ "$paired" != "yes" ]; then
+    bluetoothctl pair "$mac" >/dev/null 2>&1
+    bluetoothctl trust "$mac" >/dev/null 2>&1
+fi
+
+out=$(bluetoothctl connect "$mac" 2>&1)
+if printf '%s' "$out" | grep -qi 'Connection successful'; then
+    printf 'OK'
+else
+    printf 'ERR:%s' "$(printf '%s' "$out" | grep -v '^$' | tail -n1)"
+fi

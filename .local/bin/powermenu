@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Power menu for Hyprland (rofi)
+
+set -uo pipefail
+
+theme="$HOME/.config/rofi/config.rasi"
+args=(-dmenu -i -no-custom -p "power")
+[ -f "$theme" ] && args+=(-theme "$theme")
+
+chosen=$(printf '%s\n' \
+    "Shutdown" \
+    "Reboot" \
+    "Logout" \
+    "Suspend" \
+    | rofi "${args[@]}")
+
+[ -z "${chosen:-}" ] && exit 0
+
+case "$chosen" in
+    Shutdown) exec systemctl poweroff ;;
+    Reboot)   exec systemctl reboot ;;
+    Logout)   exec hyprctl dispatch exit ;;
+    Suspend)  exec systemctl suspend ;;
+esac

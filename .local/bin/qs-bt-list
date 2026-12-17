@@ -1,0 +1,9 @@
+#!/bin/sh
+# Output: MAC \x1f CONNECTED \x1f PAIRED \x1f NAME
+bluetoothctl devices 2>/dev/null | while read -r _ mac name; do
+    [ -z "$mac" ] && continue
+    info=$(bluetoothctl info "$mac" 2>/dev/null)
+    conn=$(printf '%s\n' "$info" | sed -n 's/^[[:space:]]*Connected: //p' | head -n1)
+    paired=$(printf '%s\n' "$info" | sed -n 's/^[[:space:]]*Paired: //p' | head -n1)
+    printf '%s\037%s\037%s\037%s\n' "$mac" "${conn:-no}" "${paired:-no}" "${name:-$mac}"
+done

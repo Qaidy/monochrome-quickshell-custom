@@ -1,0 +1,20 @@
+[Default Applications]
+text/html=brave-origin.desktop
+x-scheme-handler/http=brave-origin.desktop
+x-scheme-handler/https=brave-origin.desktop
+x-scheme-handler/about=brave-origin.desktop
+x-scheme-handler/unknown=brave-origin.desktop
+image/png=swayimg.desktop
+image/jpeg=swayimg.desktop
+inode/directory=thunar.desktop
+image/webp=swayimg.desktop
+image/gif=swayimg.desktop
+image/svg+xml=swayimg.desktop
+image/avif=swayimg.desktop
+image/jxl=swayimg.desktop
+image/tiff=swayimg.desktop
+
+[Added Associations]
+image/png=org.gnome.Loupe.desktop;
+image/jpeg=org.gnome.Loupe.desktop;
+image/heif=swayimg.desktop;

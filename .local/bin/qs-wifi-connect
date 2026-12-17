@@ -1,0 +1,23 @@
+#!/bin/sh
+# Output: OK | PASS | ERR:<message>
+ssid="$1"
+pass="$2"
+
+if [ -n "$pass" ]; then
+    out=$(nmcli device wifi connect "$ssid" password "$pass" 2>&1)
+else
+    out=$(nmcli device wifi connect "$ssid" 2>&1)
+fi
+rc=$?
+
+if [ $rc -eq 0 ]; then
+    printf 'OK'
+    exit 0
+fi
+
+case "$out" in
+    *"Secrets were required"*|*"not provided"*|*"secrets"*|*"password"*|*"Password"*)
+        printf 'PASS' ;;
+    *)
+        printf 'ERR:%s' "$(printf '%s' "$out" | grep -v '^$' | tail -n1)" ;;
+esac

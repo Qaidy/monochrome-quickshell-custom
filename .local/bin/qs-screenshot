@@ -1,0 +1,10 @@
+#!/bin/sh
+# Screenshot helper: optionally piped to slurp for area selection.
+set -e
+OUT="$HOME/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"
+if [ "$1" = "area" ]; then
+    grim -g "$(slurp)" "$OUT"
+else
+    grim "$OUT"
+fi
+notify-send "Screenshot" "Saved to $OUT" 2>/dev/null || true
