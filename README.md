@@ -1,4 +1,4 @@
-# monochrome-quickshell-mod
+# monochrome-quickshell-custom
 
 Personal CachyOS/Arch Hyprland dotfiles based on [`Zeibytes/monochrome-quickshell`](https://github.com/Zeibytes/monochrome-quickshell).
 
