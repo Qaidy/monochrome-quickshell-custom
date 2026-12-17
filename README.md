@@ -2,8 +2,6 @@
 
 Personal CachyOS/Arch Hyprland dotfiles based on [`Zeibytes/monochrome-quickshell`](https://github.com/Zeibytes/monochrome-quickshell).
 
-This is **not a fork** — it's my personal mod/tweak of the original monochrome quickshell setup for my laptop.
-
 ## What's included
 - `hypr/` — Hyprland config (keybinds, env, workspace behavior)
 - `quickshell/` — bar/panels (WiFi/Bluetooth menus, battery/volume icons, workspace indicator)
