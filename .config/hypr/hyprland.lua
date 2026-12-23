@@ -321,6 +321,9 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("/home/qrh/.local/bin/qs-screenshot"))
 hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("/home/qrh/.local/bin/qs-screenshot area"))
 
+-- Emoji picker
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("/home/qrh/.local/bin/qs-emoji"))
+
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })

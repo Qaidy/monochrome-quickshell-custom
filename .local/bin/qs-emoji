@@ -1,0 +1,5 @@
+#!/bin/sh
+# Monochrome emoji picker (rofi-emoji), copy + insert via wl-copy/wtype
+exec rofi -modes "window,drun,run,ssh,emoji" -show emoji -emoji-mode insert \
+    -theme /home/qrh/.config/rofi/emoji.rasi \
+    -kb-secondary-copy "" -kb-custom-1 Ctrl+c

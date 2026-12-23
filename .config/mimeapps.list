@@ -18,3 +18,4 @@ image/tiff=swayimg.desktop
 image/png=org.gnome.Loupe.desktop;
 image/jpeg=org.gnome.Loupe.desktop;
 image/heif=swayimg.desktop;
+text/x-makefile=antigravity-ide.desktop;
