@@ -5,9 +5,9 @@ Personal CachyOS/Arch Hyprland dotfiles based on [`Zeibytes/monochrome-quickshel
 ## What's included
 - `hypr/` — Hyprland config (keybinds, env, workspace behavior)
 - `quickshell/` — bar/panels (WiFi/Bluetooth menus, battery/volume icons, workspace indicator)
-- `kitty/`, `rofi/`, `fastfetch/`, `swayimg/`, `Thunar/` — app configs
+- `kitty/`, `rofi/`, `fastfetch/`, `swayimg/`, `Thunar/` — app configs (`rofi/emoji.rasi` is the monochrome emoji picker theme)
 - `gtk-3.0/`, `gtk-4.0/`, `.gtkrc-2.0` — dark monochrome GTK theme settings
-- `.local/bin/` — helper scripts (power menu, screenshot, WiFi/BT helpers)
+- `.local/bin/` — helper scripts (power menu, screenshot, emoji picker, WiFi/BT helpers)
 - `.bashrc`, `.zshrc` — shell config
 
 ## Changes from the original
@@ -25,11 +25,18 @@ Personal CachyOS/Arch Hyprland dotfiles based on [`Zeibytes/monochrome-quickshel
   - `SUPER+CTRL+Arrow` resize focused window (20px steps)
   - `SUPER+SHIFT+M` power menu
   - `SUPER+SHIFT+S` full screenshot, `SUPER+CTRL+S` area screenshot
-  - `SUPER+SHIFT+E` monochrome emoji picker (`rofi-emoji`, Enter pastes via `wl-copy` + `wtype`, `Ctrl+C` copies only)
+  - `SUPER+SHIFT+E` monochrome emoji picker (see below)
   - scratchpad moved to `SUPER+ALT+S` / `SUPER+ALT+SHIFT+S` to avoid screenshot conflict
 - GTK/Thunar theming: `adw-gtk3-dark` + dark preference + monochrome `gtk.css` overrides and `DepartureMono Nerd Font`.
 - Thunar thumbnails enabled (`tumbler`/thumbnail mode config) and folder default app set to Thunar.
 - Default image viewer switched to `swayimg` (with EXIF auto-orientation and arrow-key next/prev + zoom bindings).
+
+## Emoji picker
+- `SUPER+SHIFT+E` launches `rofi-emoji` with the monochrome `.config/rofi/emoji.rasi` theme via `.local/bin/qs-emoji`.
+- **Enter** puts the selected emoji on the clipboard (`wl-copy`) and sends `Ctrl+V` (`wtype`) to the focused window, so it pastes directly.
+- **Ctrl+C** copies to clipboard only (no paste); **Esc** cancels.
+- Dependencies: `rofi-emoji`, `wl-clipboard`, `wtype`.
+- Rofi 2.x note: uses `-modes "window,drun,run,ssh,emoji"` (not `-modi`) and clears `-kb-secondary-copy` so `Ctrl+C` works for copy-only.
 
 ## Notes
 - Built for my local machine; paths/user-specific bits may need adjustment.
