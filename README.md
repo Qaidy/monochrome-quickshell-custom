@@ -5,7 +5,7 @@ Personal CachyOS/Arch Hyprland dotfiles based on [`Zeibytes/monochrome-quickshel
 ## What's included
 - `hypr/` — Hyprland config (keybinds, env, workspace behavior)
 - `quickshell/` — bar/panels (WiFi/Bluetooth menus, battery/volume icons, workspace indicator)
-- `kitty/`, `rofi/`, `fastfetch/`, `swayimg/`, `Thunar/`, `rmpc/`, `mpd/` — app configs
+- `kitty/`, `rofi/`, `fastfetch/`, `swayimg/`, `Thunar/` — app configs
 - `gtk-3.0/`, `gtk-4.0/`, `.gtkrc-2.0` — dark monochrome GTK theme settings
 - `.local/bin/` — helper scripts (power menu, screenshot, WiFi/BT helpers)
 - `.bashrc`, `.zshrc` — shell config
@@ -26,12 +26,10 @@ Personal CachyOS/Arch Hyprland dotfiles based on [`Zeibytes/monochrome-quickshel
   - `SUPER+SHIFT+M` power menu
   - `SUPER+SHIFT+S` full screenshot, `SUPER+CTRL+S` area screenshot
   - `SUPER+SHIFT+E` monochrome emoji picker (`rofi-emoji`, Enter pastes via `wl-copy` + `wtype`, `Ctrl+C` copies only)
-  - `SUPER+R` launch/focus `rmpc` in kitty
   - scratchpad moved to `SUPER+ALT+S` / `SUPER+ALT+SHIFT+S` to avoid screenshot conflict
 - GTK/Thunar theming: `adw-gtk3-dark` + dark preference + monochrome `gtk.css` overrides and `DepartureMono Nerd Font`.
 - Thunar thumbnails enabled (`tumbler`/thumbnail mode config) and folder default app set to Thunar.
 - Default image viewer switched to `swayimg` (with EXIF auto-orientation and arrow-key next/prev + zoom bindings).
-- Local music setup: `mpd` (user service, PipeWire output, `mpd-mpris` for media keys/playerctl) + `rmpc` TUI with a monochrome `mono.ron` theme.
 
 ## Notes
 - Built for my local machine; paths/user-specific bits may need adjustment.

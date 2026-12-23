@@ -1,8 +1,0 @@
-#!/bin/sh
-# Open rmpc in kitty, or focus it if already running.
-SIG=$(ls -1 /run/user/1000/hypr/ 2>/dev/null | tail -1)
-if [ -n "$SIG" ] && hyprctl -i "$SIG" clients 2>/dev/null | grep -qi 'title: rmpc'; then
-    hyprctl -i "$SIG" dispatch focuswindow title:rmpc
-else
-    kitty --title rmpc -e rmpc
-fi
