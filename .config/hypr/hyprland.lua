@@ -324,6 +324,7 @@ hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("/home/qrh/.local/bin/qs-scree
 -- Emoji picker
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("/home/qrh/.local/bin/qs-emoji"))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("guvcview"))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen())
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })

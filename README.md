@@ -27,6 +27,7 @@ Personal CachyOS/Arch Hyprland dotfiles based on [`Zeibytes/monochrome-quickshel
   - `SUPER+SHIFT+S` full screenshot, `SUPER+CTRL+S` area screenshot
   - `SUPER+SHIFT+E` monochrome emoji picker (see below)
   - `SUPER+SHIFT+C` launch `guvcview` (local webcam app, V4L2)
+  - `SUPER+SHIFT+F` toggle fullscreen for the focused window
   - scratchpad moved to `SUPER+ALT+S` / `SUPER+ALT+SHIFT+S` to avoid screenshot conflict
 - GTK/Thunar theming: `adw-gtk3-dark` + dark preference + monochrome `gtk.css` overrides and `DepartureMono Nerd Font`.
 - Thunar thumbnails enabled (`tumbler`/thumbnail mode config) and folder default app set to Thunar.
