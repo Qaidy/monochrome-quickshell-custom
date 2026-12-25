@@ -1,9 +1,24 @@
 #!/bin/sh
-# Output: MAC \x1f CONNECTED \x1f PAIRED \x1f NAME
+# Output: MAC \x1f CONNECTED \x1f PAIRED \x1f NAME \x1f BATTERY
 bluetoothctl devices 2>/dev/null | while read -r _ mac name; do
     [ -z "$mac" ] && continue
     info=$(bluetoothctl info "$mac" 2>/dev/null)
     conn=$(printf '%s\n' "$info" | sed -n 's/^[[:space:]]*Connected: //p' | head -n1)
     paired=$(printf '%s\n' "$info" | sed -n 's/^[[:space:]]*Paired: //p' | head -n1)
-    printf '%s\037%s\037%s\037%s\n' "$mac" "${conn:-no}" "${paired:-no}" "${name:-$mac}"
+
+    obj="/org/bluez/hci0/dev_$(printf '%s' "$mac" | tr ':' '_' | tr 'a-f' 'A-F')"
+    pct=$(busctl --no-pager get-property org.bluez "$obj" org.bluez.Battery1 Percentage 2>/dev/null | awk 'NF >= 2 {print $2}')
+    if [ -z "$pct" ]; then
+        for dev in $(upower -e 2>/dev/null); do
+            case "$dev" in *dev_*) ;; *) continue ;; esac
+            ui=$(upower -i "$dev" 2>/dev/null)
+            serial=$(printf '%s\n' "$ui" | sed -n 's/^[[:space:]]*serial:[[:space:]]*//p' | head -n1)
+            if [ "$(printf '%s' "$serial" | tr 'a-f' 'A-F')" = "$(printf '%s' "$mac" | tr 'a-f' 'A-F')" ]; then
+                pct=$(printf '%s\n' "$ui" | sed -n 's/^[[:space:]]*percentage:[[:space:]]*\([0-9]*\).*/\1/p' | head -n1)
+                break
+            fi
+        done
+    fi
+
+    printf '%s\037%s\037%s\037%s\037%s\n' "$mac" "${conn:-no}" "${paired:-no}" "${name:-$mac}" "${pct:-}"
 done

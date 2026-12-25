@@ -45,6 +45,13 @@ PanelWindow {
         }
     }
 
+    Timer {
+        interval: 15000
+        repeat: true
+        running: root.opened
+        onTriggered: root.refresh()
+    }
+
     function scan() {
         if (!scanProc.running)
             scanProc.running = true
@@ -69,7 +76,8 @@ PanelWindow {
                         mac: p[0],
                         connected: p[1] === "yes",
                         paired: p[2] === "yes",
-                        name: p[3]
+                        name: p[3],
+                        battery: p.length >= 5 && p[4] !== "" ? parseInt(p[4], 10) : -1
                     })
                 }
 
@@ -258,8 +266,10 @@ PanelWindow {
                         }
 
                         Text {
-                            text: modelData.connected ? "connected" : (modelData.paired ? "paired" : "new")
-                            color: modelData.connected ? "#ffffff" : "#666666"
+                            text: (modelData.battery >= 0 ? modelData.battery + "%  " : "") +
+                                  (modelData.connected ? "connected" : (modelData.paired ? "paired" : "new"))
+                            color: modelData.battery >= 0 && modelData.battery <= 15 ? "#ff6666"
+                                 : (modelData.connected ? "#ffffff" : "#666666")
                             font.family: "DepartureMono Nerd Font"
                             font.pixelSize: 10
                         }
