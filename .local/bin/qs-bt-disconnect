@@ -1,0 +1,12 @@
+#!/bin/sh
+# Output: OK | ERR:<message>
+mac="$1"
+[ -z "$mac" ] && { printf 'ERR:no device'; exit 0; }
+
+out=$(bluetoothctl disconnect "$mac" 2>&1)
+conn=$(bluetoothctl info "$mac" 2>/dev/null | sed -n 's/^[[:space:]]*Connected: //p' | head -n1)
+if [ "$conn" = "no" ] || printf '%s' "$out" | grep -qi 'successful'; then
+    printf 'OK'
+else
+    printf 'ERR:%s' "$(printf '%s' "$out" | grep -v '^$' | tail -n1)"
+fi

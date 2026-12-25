@@ -15,6 +15,7 @@ Personal CachyOS/Arch Hyprland dotfiles based on [`Zeibytes/monochrome-quickshel
 - Updated fastfetch branding (Arch logo/title, `Arch Linux (Btw)`, custom device label).
 - Quickshell bar tweaks:
   - Bluetooth popup shows connected devices' battery percentage (BlueZ `Battery1`, with UPower fallback) and refreshes every 15s while open; low battery (<=15%) is highlighted
+  - Bluetooth popup has a `[disconnect]` button on each connected device (`.local/bin/qs-bt-disconnect`) so a device can be disconnected without turning Bluetooth off
   - WiFi icon reflects signal strength (and shows disconnected/muted state)
   - volume/battery use icons (muted/0% volume is clearly indicated)
   - workspace indicator defaults to 5 and expands dynamically when higher workspaces are used

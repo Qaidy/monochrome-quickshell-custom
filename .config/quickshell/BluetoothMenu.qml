@@ -10,12 +10,13 @@ PanelWindow {
     property var items: []
     property string status: ""
     property bool busy: false
+    property string busyText: "connecting…"
     property string btPower: "on"
 
     visible: opened
     exclusionMode: ExclusionMode.Ignore
 
-    implicitWidth: 340
+    implicitWidth: 390
     implicitHeight: 470
 
     anchors {
@@ -133,6 +134,27 @@ PanelWindow {
     }
 
     Process {
+        id: disconnectProc
+
+        property string mac: ""
+
+        command: ["/home/qrh/.local/bin/qs-bt-disconnect", mac]
+
+        stdout: StdioCollector {
+            onStreamFinished: {
+                var r = text.trim()
+                root.status = r === "OK" ? "disconnected" : r.replace(/^ERR:/, "")
+                root.refresh()
+            }
+        }
+
+        onRunningChanged: {
+            if (!running)
+                root.busy = false
+        }
+    }
+
+    Process {
         id: toggleProc
 
         onRunningChanged: {
@@ -146,8 +168,19 @@ PanelWindow {
             return
         status = ""
         busy = true
+        busyText = "connecting…"
         connectProc.mac = d.mac
         connectProc.running = true
+    }
+
+    function disconnectDevice(d) {
+        if (!d.connected || busy)
+            return
+        status = ""
+        busy = true
+        busyText = "disconnecting…"
+        disconnectProc.mac = d.mac
+        disconnectProc.running = true
     }
 
     function togglePower() {
@@ -222,7 +255,7 @@ PanelWindow {
             Text {
                 Layout.fillWidth: true
                 visible: root.status !== "" || root.busy
-                text: root.busy ? "connecting…" : root.status
+                text: root.busy ? root.busyText : root.status
                 color: "#aaaaaa"
                 font.family: "DepartureMono Nerd Font"
                 font.pixelSize: 11
@@ -242,6 +275,14 @@ PanelWindow {
                     width: ListView.view.width
                     height: 34
                     color: mouse.containsMouse ? "#101010" : "transparent"
+
+                    MouseArea {
+                        id: mouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.clickDevice(modelData)
+                    }
 
                     RowLayout {
                         anchors.fill: parent
@@ -273,14 +314,22 @@ PanelWindow {
                             font.family: "DepartureMono Nerd Font"
                             font.pixelSize: 10
                         }
-                    }
 
-                    MouseArea {
-                        id: mouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: root.clickDevice(modelData)
+                        Text {
+                            visible: modelData.connected
+                            text: "[disconnect]"
+                            color: discMouse.containsMouse ? "#ffffff" : "#999999"
+                            font.family: "DepartureMono Nerd Font"
+                            font.pixelSize: 10
+
+                            MouseArea {
+                                id: discMouse
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: root.disconnectDevice(modelData)
+                            }
+                        }
                     }
                 }
             }
