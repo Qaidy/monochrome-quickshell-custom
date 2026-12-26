@@ -32,6 +32,7 @@ Personal CachyOS/Arch Hyprland dotfiles based on [`Zeibytes/monochrome-quickshel
   - `SUPER+SHIFT+F` toggle fullscreen for the focused window
   - scratchpad moved to `SUPER+ALT+S` / `SUPER+ALT+SHIFT+S` to avoid screenshot conflict
 - GTK/Thunar theming: `adw-gtk3-dark` + dark preference + monochrome `gtk.css` overrides and `DepartureMono Nerd Font`.
+- Monochrome icon theme `Monochrome` (GTK3/GTK4/GTK2 + dconf `icon-theme`): generated from system Adwaita by `.local/bin/monochrome-icons` — non-symbolic SVGs and PNGs are desaturated to grayscale (alpha preserved, `symbolic/` left untouched for GTK recoloring), then `index.theme` inherits only `hicolor`.
 - Thunar thumbnails enabled (`tumbler`/thumbnail mode config) and folder default app set to Thunar.
 - Default image viewer switched to `swayimg` (with EXIF auto-orientation and arrow-key next/prev + zoom bindings).
 

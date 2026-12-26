@@ -1,0 +1,81 @@
+#!/bin/sh
+# Rebuild ~/.local/share/icons/Monochrome from the system Adwaita theme.
+# Non-symbolic SVGs/PNGs are desaturated to grayscale (PNG alpha preserved);
+# symbolic/ is left untouched so GTK can keep recoloring those icons.
+set -e
+SRC=/usr/share/icons/Adwaita
+DEST="$HOME/.local/share/icons/Monochrome"
+
+rm -rf "$DEST"
+mkdir -p "$DEST"
+cp -a "$SRC"/. "$DEST"/
+rm -f "$DEST/icon-theme.cache"
+
+python3 - "$DEST" <<'PY'
+import os, re, sys
+import gi
+gi.require_version('GdkPixbuf', '2.0')
+from gi.repository import GdkPixbuf, GLib
+
+root = sys.argv[1]
+hex_re = re.compile(r'#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])')
+
+def gray_hex(m):
+    h = m.group(1)
+    if len(h) == 3:
+        h = ''.join(c * 2 for c in h)
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    y = round(0.2126 * r + 0.7152 * g + 0.0722 * b)
+    return '#%02x%02x%02x' % (y, y, y)
+
+for dirpath, _, filenames in os.walk(root):
+    if os.path.relpath(dirpath, root).startswith('symbolic'):
+        continue
+    for name in filenames:
+        if not name.endswith('.svg'):
+            continue
+        p = os.path.join(dirpath, name)
+        if os.path.islink(p):
+            continue
+        with open(p, 'r', encoding='utf-8', errors='replace') as f:
+            s = f.read()
+        ns = hex_re.sub(gray_hex, s)
+        if ns != s:
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(ns)
+
+for dirpath, _, filenames in os.walk(root):
+    for name in filenames:
+        if not name.endswith('.png'):
+            continue
+        p = os.path.join(dirpath, name)
+        if os.path.islink(p):
+            continue
+        pb = GdkPixbuf.Pixbuf.new_from_file(p)
+        if not pb.get_has_alpha():
+            pb = pb.add_alpha(False, 0, 0, 0)
+        w, h = pb.get_width(), pb.get_height()
+        rs, nc = pb.get_rowstride(), pb.get_n_channels()
+        data = bytearray(pb.get_pixels())
+        for y in range(h):
+            row = y * rs
+            for x in range(w):
+                o = row + x * nc
+                yv = round(0.2126 * data[o] + 0.7152 * data[o + 1] + 0.0722 * data[o + 2])
+                data[o] = data[o + 1] = data[o + 2] = yv
+        out = GdkPixbuf.Pixbuf.new_from_bytes(
+            GLib.Bytes.new(bytes(data)), GdkPixbuf.Colorspace.RGB, True, 8, w, h, rs)
+        out.savev(p, 'png', [], [])
+
+idx = os.path.join(root, 'index.theme')
+with open(idx) as f:
+    s = f.read()
+s = s.replace('Name=Adwaita', 'Name=Monochrome')
+s = s.replace('Comment=The Only One', 'Comment=Monochrome Adwaita-based icon theme')
+s = s.replace('Inherits=AdwaitaLegacy,hicolor', 'Inherits=hicolor')
+s = s.replace('Hidden=true\n', '')
+with open(idx, 'w') as f:
+    f.write(s)
+PY
+
+gtk-update-icon-cache -f -t "$DEST" >/dev/null
